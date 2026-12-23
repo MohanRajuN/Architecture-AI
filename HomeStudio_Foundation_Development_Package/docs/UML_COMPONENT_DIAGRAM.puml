@@ -1,0 +1,45 @@
+@startuml
+package "Presentation" {
+ [Desktop UI]
+ [Mobile UI]
+}
+package "Application" {
+ [Project Use Cases]
+ [Geometry Use Cases]
+ [Catalogue Use Cases]
+ [Import Use Cases]
+ [Export Use Cases]
+}
+package "Domain" {
+ [Project Model]
+ [Geometry Model]
+ [Measurement Model]
+ [Material & Provenance Model]
+ [Learning Consent Model]
+}
+package "Infrastructure" {
+ database "SQLite / FTS5" as DB
+ folder "App-private Asset Store" as FS
+ [IFC Adapter]
+ [glTF Adapter]
+ [Renderer Adapter]
+ [Local AI Adapter]
+}
+[Desktop UI] --> [Project Use Cases]
+[Mobile UI] --> [Project Use Cases]
+[Desktop UI] --> [Geometry Use Cases]
+[Mobile UI] --> [Geometry Use Cases]
+[Project Use Cases] --> [Project Model]
+[Geometry Use Cases] --> [Geometry Model]
+[Geometry Use Cases] --> [Measurement Model]
+[Catalogue Use Cases] --> [Material & Provenance Model]
+[Import Use Cases] --> [Material & Provenance Model]
+[Export Use Cases] --> [IFC Adapter]
+[Export Use Cases] --> [glTF Adapter]
+[Project Use Cases] --> DB
+[Catalogue Use Cases] --> DB
+[Import Use Cases] --> DB
+[Import Use Cases] --> FS
+[Geometry Use Cases] --> [Renderer Adapter]
+[Local AI Adapter] --> DB : consent-filtered project data only
+@enduml

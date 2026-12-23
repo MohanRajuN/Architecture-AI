@@ -1,0 +1,32 @@
+{
+  "manifest_version": "1.0",
+  "dataset": {
+    "provider": "REQUIRED",
+    "dataset_name": "REQUIRED",
+    "canonical_source_url": "https://example.invalid/replace",
+    "retrieved_utc": "YYYY-MM-DDThh:mm:ssZ",
+    "snapshot_sha256": "REQUIRED",
+    "licence": {
+      "name": "REQUIRED",
+      "version": "REQUIRED_OR_NULL",
+      "url": "REQUIRED",
+      "commercial_use_allowed": false,
+      "modification_allowed": false,
+      "redistribution_allowed": false,
+      "attribution_required": true,
+      "share_alike_required": false,
+      "permission_reference": null,
+      "legal_review_status": "not_reviewed"
+    },
+    "assets": [
+      {
+        "provider_asset_id": "REQUIRED",
+        "relative_path": "assets/example.glb",
+        "sha256": "REQUIRED",
+        "media_type": "model/gltf-binary",
+        "redistribution_allowed": false,
+        "attribution": "REQUIRED_OR_NULL"
+      }
+    ]
+  }
+}

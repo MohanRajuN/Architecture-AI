@@ -1,0 +1,32 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Project { +Id id\n+string name\n+UnitSystem units }
+class Level { +Id id\n+double elevationM }
+class Room { +Id id\n+string roomType\n+double areaM2 }
+abstract class GeometryEntity { +Id id\n+Transform transform }
+class Wall { +double thicknessM\n+double heightM }
+class Door { +double widthM\n+double heightM }
+class Window { +double widthM\n+double sillHeightM }
+class Measurement { +double valueM\n+double uncertaintyM\n+string method\n+bool verified }
+class Material { +Id id\n+string name\n+PBRParameters pbr }
+class InspirationItem { +Id id\n+string title\n+string itemType }
+class DataSource { +Id id\n+string provider\n+string sourceUrl }
+class LicenceRecord { +Id id\n+string licenceName\n+bool redistributionAllowed }
+class PaintBrand { +Id id\n+string name }
+class PaintCatalogue { +Id id\n+string edition }
+class PaintColour { +Id id\n+string code\n+string name\n+LabColour lab }
+class LearningConsent { +bool retrieval\n+bool modelTraining }
+Project "1" *-- "1..*" Level
+Level "1" *-- "0..*" Room
+Project "1" *-- "0..*" GeometryEntity
+GeometryEntity <|-- Wall
+GeometryEntity <|-- Door
+GeometryEntity <|-- Window
+GeometryEntity "1" o-- "0..*" Measurement
+GeometryEntity "0..*" --> "0..1" Material
+InspirationItem "0..*" --> "1" DataSource
+InspirationItem "0..*" --> "1" LicenceRecord
+PaintBrand "1" *-- "1..*" PaintCatalogue
+PaintCatalogue "1" *-- "0..*" PaintColour
+Project "1" *-- "0..1" LearningConsent
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+actor User
+participant "Import UI" as UI
+participant "Import Service" as IS
+participant "Quarantine Store" as QS
+participant "Validator" as V
+participant "Rights Review" as RR
+database "SQLite Catalogue" as DB
+participant "App Asset Store" as AS
+User -> UI: Select local file explicitly
+UI -> IS: importSelectedFile(path)
+IS -> QS: copy to isolated staging
+IS -> V: validate archive, format, size, hashes
+V --> IS: validation report
+IS -> RR: evaluate source + licence + permission
+RR --> IS: approved / conditional / rejected
+alt approved
+  IS -> AS: copy normalized asset by content hash
+  IS -> DB: insert metadata + provenance
+  IS --> UI: import complete
+else conditional or rejected
+  IS -> DB: record pending/rejected review
+  IS --> UI: explain restriction; retain in quarantine or discard
+end
+@enduml
